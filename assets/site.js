@@ -39,4 +39,9 @@ hd.append(el('div','heading',r[0]));
 r[1].slice(0,12).forEach(function(x){var d=el('div','game-card'),th=el('div','thumb'),a=el('a'),i=el('img'),n=el('div','name'),a2=el('a','',x[1]);
 a.href=a2.href='/gs/'+x[0]+'.html';i.src=x[2];i.alt=x[1];a.append(i);th.append(a);n.append(a2);d.append(th,n);g.append(d)});
 c.append(hd,g);w.append(c);spot.parentNode.insertBefore(w,spot)})}
+if(m){var hs=document.querySelectorAll('.main__head.new_games'),at=hs[hs.length-1];
+if(at)load().then(function(l){var n=l.filter(function(g){return g[3]&&g[0]!==m[1]}).sort(function(){return Math.random()-.5}).slice(0,6);if(!n.length)return;
+var hd=el('div','main__head new_games'),all=el('a','gbtn glink gall','See all'),c=el('div','catalog related_posts'),g=el('div','catalog__list');hd.append(el('div','heading','New Games'),all);all.href='/new-games/';
+n.forEach(function(x){var d=el('div','game-card'),th=el('div','thumb'),a=el('a'),i=el('img'),nm=el('div','name'),b=el('a','',x[1]);a.href=b.href='/gs/'+x[0]+'.html';i.loading='lazy';i.src=x[2];i.alt=x[1];a.append(i);th.append(a);nm.append(b);d.append(th,nm);g.append(d)});
+c.append(g);at.before(hd,c)})}
 })();
