@@ -126,3 +126,6 @@ ul.list_category:empty{display:none}
 @media (max-width:1100px){.header .wrapper{flex-wrap:wrap;justify-content:center}.gsearch{order:3;flex-basis:100%;max-width:560px}}
 @media (max-width:1000px){.content{flex-direction:column;gap:0}.content>.sidebar-column{flex:none;width:100%;max-width:none}.content>.sidebar-column.top{order:2}.content>.sidebar-column.new{order:3}.content>.main{order:1}.content .sidebar.single{width:100%}.content>.sidebar-column .best-games{flex-direction:row!important}}
 @media (max-width:767px){.gsearch{flex:none;width:100%}.gbtn{padding:0 12px}.category h1.heading{font-size:27px}.top_text{padding:22px 16px}}
+.adslot:empty{display:none}
+.adslot{margin:0 0 14px;overflow:hidden;text-align:center}
+.adlabel{font-size:12px;color:var(--dim);margin-bottom:4px}
