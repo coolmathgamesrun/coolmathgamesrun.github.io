@@ -1,7 +1,4 @@
 User-agent: *
-Disallow: /wp-admin/
-Disallow: /wp-json/
-Disallow: /loader.php
-Disallow: /privacy-policy.html
-Disallow: /copyright.html
-Disallow: /terms-of-use.html
+Allow: /
+
+Sitemap: https://coolmathgamesrun.github.io/sitemap.xml
