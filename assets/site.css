@@ -132,3 +132,7 @@ ul.list_category:empty{display:none}
 .glink{display:inline-flex;align-items:center;text-decoration:none}
 .glink:hover{color:#fff}
 .gall{margin-left:auto;height:40px}
+.sidebar-column:not(:has(img,ins)){display:none!important}
+.icon-top10{background-position:center;background-repeat:no-repeat}
+@media (max-width:1250px){.header .wrapper{flex-wrap:wrap;justify-content:center}.gsearch{order:3;flex-basis:100%;max-width:560px}}
+@media (max-width:767px){.header .menu ul{display:grid;grid-template-columns:1fr 1fr}.header .menu ul li a{justify-content:flex-start;padding:0 12px 0 6px}}

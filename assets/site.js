@@ -1,6 +1,7 @@
 (function(){
 var KEY='gig_recent',FAV='gig_fav',list=null;
-function read(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}}
+var GONE=/^(super-mario-bros|pokemon-clicker|minecraft-builder|tetris-99|uno|among-us|hollow-knight|meat-boy|meat-boy-3d|super-meat-boy-2|super-meat-boy-forever|kinitopet|friday-night-funkin-vs-hatsune-miku|geometry-dash|geometry-dash-wave|fruit-ninja|crossy-road|temple-run-2-.*|bitlife|retro-bowl|the-baby-in-yellow-.*|papa-louie-when-pizzas-attack|papa-s-burgeria|papas-pizzeria|papas-taco-mia|a-little-to-the-left-.*)$/;
+function read(k){try{return (JSON.parse(localStorage.getItem(k))||[]).filter(function(g){return !GONE.test(g[0])})}catch(e){return[]}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function load(){return list?Promise.resolve(list):fetch('/assets/games.json').then(function(r){return r.json()}).then(function(j){return list=j})}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
