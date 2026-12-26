@@ -136,3 +136,7 @@ ul.list_category:empty{display:none}
 .icon-top10{background-position:center;background-repeat:no-repeat}
 @media (max-width:1250px){.header .wrapper{flex-wrap:wrap;justify-content:center}.gsearch{order:3;flex-basis:100%;max-width:560px}}
 @media (max-width:767px){.header .menu ul{display:grid;grid-template-columns:1fr 1fr}.header .menu ul li a{justify-content:flex-start;padding:0 12px 0 6px}}
+.about p+h2{margin-top:22px}
+.about ul{max-width:75ch;list-style:disc;padding-left:22px}
+.about li{margin-bottom:6px}
+.about li::marker{color:var(--pink)}
