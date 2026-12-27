@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Planet Merge</title><link rel="stylesheet" href="play.css"><style>body{padding:0}canvas{position:fixed;inset:0;margin:auto;height:100%;max-width:100%;aspect-ratio:5/7;object-fit:contain;touch-action:none}#ui{position:relative;display:flex;flex-direction:column;gap:16px;align-items:center;padding:24px;border-radius:20px;background:rgba(11,16,48,.88)}</style></head><body>
+<canvas id="c" width="400" height="560" aria-label="Planet Merge game area"></canvas><div id="ui"><h1>Planet Merge</h1><p id="m">Drop planets into the box. Two of a kind join into a bigger one.</p><button id="go">Start</button></div>
+<script src="kit.js"></script>
+<script>
+var c=$('c'),x=c.getContext('2d'),R=[14,20,27,35,44,54,65,78,92],C=['#c9cfee','#ff9d3f','#ff4f8b','#3be8ff','#7be36b','#ffd23f','#b07bff','#ff6b4a','#fff3c4'],TOP=96,B=[],px=200,cur=0,nx=0,wait=0,score=0,best=get('gig_planet',0),on=false,prev=0,acc=0,over=0;
+function pick(){return Math.floor(Math.random()*4)}
+function start(){B=[];score=over=wait=0;cur=pick();nx=pick();on=true;$('ui').hidden=true}
+function drop(){if(!on||wait>0)return;var r=R[cur],X=Math.max(12+r,Math.min(388-r,px));B.push({x:X,y:62,px:X+rnd(-.05,.05),py:62,l:cur,t:0});cur=nx;nx=pick();wait=.5}
+function step(h){B.forEach(function(b){var vx=(b.x-b.px)*.995,vy=(b.y-b.py)*.995;b.px=b.x;b.py=b.y;b.x+=vx;b.y+=vy+1500*h*h;b.t+=h});
+for(var k=0;k<5;k++){for(var i=0;i<B.length;i++){var a=B[i];for(var j=i+1;j<B.length;j++){var b=B[j],dx=b.x-a.x,dy=b.y-a.y,s=R[a.l]+R[b.l],d=Math.hypot(dx,dy)||.01;if(d>=s)continue;
+if(a.l===b.l&&a.l<R.length-1){a.x=(a.x+b.x)/2;a.y=(a.y+b.y)/2;a.px=a.x;a.py=a.y+.3;a.l++;a.t=.3;a.p=1;score+=(a.l+1)*(a.l+2)/2;B.splice(j,1);j--;continue}
+var m=R[a.l]*R[a.l],n=R[b.l]*R[b.l],f=(s-d)/d*.8;a.x-=dx*f*n/(m+n);a.y-=dy*f*n/(m+n);b.x+=dx*f*m/(m+n);b.y+=dy*f*m/(m+n)}
+var r=R[a.l];if(a.x<12+r)a.x=12+r;if(a.x>388-r)a.x=388-r;if(a.y>548-r){a.y=548-r;a.px+=(a.x-a.px)*.1}}}
+B.forEach(function(b){var vx=b.x-b.px,vy=b.y-b.py,v=Math.hypot(vx,vy);if(v>7){b.px=b.x-vx*7/v;b.py=b.y-vy*7/v}});
+over=B.some(function(b){return b.t>1.2&&b.y-R[b.l]<TOP})?over+h:0;if(over>1.6)end()}
+function end(){on=false;var n=score>best;if(n){best=score;put('gig_planet',best)}$('m').textContent='The box is full. Score '+score+(n?'. New best!':'. Best '+best+'.');$('go').textContent='Play again';$('ui').hidden=false;result(score+' points')}
+function ball(X,Y,l,k){var r=R[l]*(k||1);x.fillStyle=C[l];x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.save();x.clip();x.fillStyle='rgba(0,0,0,.13)';if(l%3===0){x.beginPath();x.arc(X-r*.35,Y-r*.2,r*.24,0,7);x.arc(X+r*.35,Y+r*.35,r*.3,0,7);x.fill()}else{x.fillRect(X-r,Y-r*.4,r*2,r*.25);x.fillRect(X-r,Y+r*.15,r*2,r*.35)}x.fillStyle='rgba(255,255,255,.3)';x.beginPath();x.arc(X-r*.35,Y-r*.45,r*.2,0,7);x.fill();x.restore();
+if(l===5||l===8){x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=r*.1;x.beginPath();x.ellipse(X,Y,r*.96,r*.24,-.3,0,3.14);x.stroke()}}
+function draw(){x.fillStyle='#0f1640';x.fillRect(0,0,400,560);box(x,8,TOP,384,456,14,'#1a2258');x.strokeStyle=over>.3?'#ff4f8b':'#34409a';x.lineWidth=2;x.setLineDash([7,7]);x.beginPath();x.moveTo(12,TOP);x.lineTo(388,TOP);x.stroke();x.setLineDash([]);
+x.fillStyle='#fff';x.font='24px Insaniburger,sans-serif';x.fillText(score,14,32);x.fillStyle='#b4bdec';x.font='15px Gilroy,sans-serif';x.fillText('Next',310,28);ball(368,24,nx,.75);
+B.forEach(function(b){b.p=Math.max(0,(b.p||0)-.08);ball(b.x,b.y,b.l,1+b.p*.14)});
+if(on&&wait<=0){var r=R[cur],X=Math.max(12+r,Math.min(388-r,px));x.strokeStyle='rgba(255,255,255,.15)';x.beginPath();x.moveTo(X,62);x.lineTo(X,546);x.stroke();ball(X,62,cur)}}
+function loop(t){acc+=Math.min(.05,(t-prev)/1000||0);prev=t;while(acc>1/120){acc-=1/120;if(on){wait-=1/120;step(1/120)}}draw();requestAnimationFrame(loop)}
+c.onpointermove=function(e){px=canvasPos(c,e).x};c.onpointerdown=function(e){px=canvasPos(c,e).x};c.onpointerup=function(e){px=canvasPos(c,e).x;drop()};
+addEventListener('keydown',function(e){if(e.key==='ArrowLeft')px=Math.max(20,px-14);if(e.key==='ArrowRight')px=Math.min(380,px+14);if((e.key===' '||e.key==='ArrowDown')&&on){e.preventDefault();drop()}});
+$('go').onclick=function(){start();this.blur()};requestAnimationFrame(loop);
+</script></body></html>

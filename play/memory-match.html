@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Memory Match</title><link rel="stylesheet" href="play.css"><style>#g{display:grid;gap:9px;width:min(94vw,calc((100vh - 170px)*var(--r,1)),620px)}#g button{aspect-ratio:1;padding:0;font-size:clamp(20px,7vmin,42px);line-height:1;background:#34409a;color:transparent;box-shadow:0 4px 0 #1a2160;transition:background .15s}#g .up{background:#fff;color:var(--c)}#g .ok{background:#aab4ee;color:var(--c);box-shadow:none}</style></head><body>
 <h1>Memory Match</h1><div class="bar"><span>Level <b id="l">1</b></span><span>Moves <b id="n">0</b></span><span>Best <b id="b">-</b></span></div><div id="g"></div><div id="w" class="row" hidden><button id="nx">Next level</button><button id="rt" class="alt">Play again</button></div>
+<script src="kit.js"></script>
 <script>
 var $=function(i){return document.getElementById(i)},Z=[[4,3],[4,4],[5,4],[6,4]],Y=[['\u25B2','triangle','#e0245e'],['\u25CF','circle','#1a7fe0'],['\u25A0','square','#12915a'],['\u2605','star','#c98200'],['\u2665','heart','#d6204a'],['\u2666','diamond','#8a3fe0'],['\u2663','club','#0d8a8a'],['\u2660','spade','#3a3f6b'],['\u25BC','down triangle','#e0640f'],['\u25C6','rhombus','#1a55c9'],['\u271A','plus','#a32fb0'],['\u25D0','half circle','#5b7a00']];
 var lv=0,open,left,mv,lock,B={};try{B=JSON.parse(localStorage.getItem('gig_mem'))||{}}catch(e){}
@@ -10,7 +11,7 @@ var g=$('g');g.textContent='';g.style.gridTemplateColumns='repeat('+z[0]+',1fr)'
 d.forEach(function(s,i){var b=document.createElement('button');b.textContent=s[0]+'\uFE0E';b.style.setProperty('--c',s[2]);b.setAttribute('aria-label','Card '+(i+1)+', hidden');b.onclick=function(){flip(b,s,i)};g.append(b)})}
 function flip(b,s,i){if(lock||b.className)return;b.className='up';b.setAttribute('aria-label','Card '+(i+1)+', '+s[1]);
 if(!open){open=[b,s,i];return}var o=open;open=null;$('n').textContent=++mv;
-if(o[1]===s){o[0].className=b.className='ok';if(!--left){if(!B[lv]||mv<B[lv]){B[lv]=mv;$('b').textContent=mv;try{localStorage.setItem('gig_mem',JSON.stringify(B))}catch(e){}}$('nx').hidden=lv>=Z.length-1;$('w').hidden=false}}
+if(o[1]===s){o[0].className=b.className='ok';if(!--left){result('level '+(lv+1)+' in '+mv+' moves');if(!B[lv]||mv<B[lv]){B[lv]=mv;$('b').textContent=mv;try{localStorage.setItem('gig_mem',JSON.stringify(B))}catch(e){}}$('nx').hidden=lv>=Z.length-1;$('w').hidden=false}}
 else{lock=true;setTimeout(function(){o[0].className=b.className='';o[0].setAttribute('aria-label','Card '+(o[2]+1)+', hidden');b.setAttribute('aria-label','Card '+(i+1)+', hidden');lock=false},750)}}
 $('nx').onclick=function(){lv++;deal()};$('rt').onclick=deal;deal();
 </script></body></html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Crypto Miner Clicker</title><link rel="stylesheet" href="play.css"><style>body{justify-content:flex-start;overflow-y:auto}#n{font:400 38px Insaniburger,sans-serif;color:#ffd23f;font-variant-numeric:tabular-nums}#coin{width:150px;height:150px;border-radius:50%;padding:0;background:#ffd23f;box-shadow:inset 0 0 0 10px #ffb400,0 8px 0 #c98a00;flex:none;touch-action:manipulation}#coin svg{width:70px}#s{display:grid;gap:9px;width:min(460px,100%)}#s button{display:grid;grid-template-columns:1fr auto;gap:0 12px;text-align:left;padding:11px 16px;background:#1e2763;color:#fff;box-shadow:0 4px 0 #0a0e2b;font-size:16px}#s button:disabled{opacity:.5;cursor:default}#s small{color:#b4bdec;font-weight:400}#s b{color:#ffd23f}</style></head><body>
+<div><div id="n">0</div><p>PixelCoins, <span id="r">0</span> per second</p></div><button id="coin" aria-label="Mine a PixelCoin"><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="#1b1440" d="M12 8h28v8h8v18h-8v8H24v12H12zm12 12v12h12V20z"/></svg></button><div id="s"></div><p style="font-size:14px">PixelCoin is made up for this game. It has no real value.</p>
+<script src="kit.js"></script>
+<script>
+var U=[['Faster fingers','1 more coin per click',15,0],['Old laptop','',60,1],['Graphics card','',500,6],['Mining rig','',4500,40],['Server room','',45000,300],['Solar farm','',600000,2800],['Moon base','',9e6,30000],['Quantum computer','',1.5e8,400000]],D=get('gig_miner',{c:0,t:0,u:[0,0,0,0,0,0,0,0],d:Date.now(),m:3}),els=[];
+function f(n){if(n<1e4)return Math.floor(n).toLocaleString('en-US');var i=0,k=['','K','M','B','T','Qa','Qi'];while(n>=1000&&i<6){n/=1000;i++}return n.toFixed(n<100?1:0)+k[i]}
+function rate(){return U.reduce(function(a,u,i){return a+u[3]*D.u[i]},0)}
+function cost(i){return Math.ceil(U[i][2]*Math.pow(i?1.15:1.6,D.u[i]))}
+function add(n){D.c+=n;D.t+=n;if(D.t>=Math.pow(10,D.m)){while(D.t>=Math.pow(10,D.m))D.m++;result(f(Math.pow(10,D.m-1))+' PixelCoins')}}
+var away=Math.min(8*3600,(Date.now()-D.d)/1000)*rate()*.5;if(away>=1)add(away);
+U.forEach(function(u,i){var b=document.createElement('button');b.innerHTML='<span></span><b></b><small></small><small></small>';b.onclick=function(){var k=cost(i);if(D.c>=k){D.c-=k;D.u[i]++;show()}};$('s').append(b);els.push(b)});
+function show(){$('n').textContent=f(D.c);$('r').textContent=f(rate());U.forEach(function(u,i){var q=els[i].children;q[0].textContent=u[0];q[1].textContent=f(cost(i));q[2].textContent=u[1]||f(u[3])+' per second each';q[3].textContent='Own '+D.u[i];els[i].disabled=D.c<cost(i);els[i].hidden=i>1&&!D.u[i]&&!D.u[i-1]&&D.t<u[2]*.5})}
+$('coin').onclick=function(){add(1+D.u[0]);show()};
+var last=performance.now();setInterval(function(){var n=performance.now();add(rate()*Math.min(5,(n-last)/1000));last=n;show()},200);setInterval(function(){D.d=Date.now();put('gig_miner',D)},3000);show();
+</script></body></html>

@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Daily Math Sprint</title><link rel="stylesheet" href="play.css"><style>#q{font:400 60px Insaniburger,sans-serif}#a{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(420px,100%)}#a button{font-size:28px;padding:20px}#a .no{background:#ff4f8b;box-shadow:none}#dots{display:flex;gap:7px}#dots i{width:22px;height:8px;border-radius:4px;background:#1e2763}#dots i.y{background:#3be8ff}#dots i.n{background:#ff4f8b}</style></head><body>
 <div id="menu" class="menu"><h1>Daily Math Sprint</h1></div><p id="msg"></p><div class="row" id="btns"><button id="daily">Play today's 10</button><button id="prac" class="alt">Practice</button><button id="share" class="alt" hidden>Copy result</button></div>
 <div id="game" hidden><div class="bar" style="justify-content:center;margin-bottom:14px"><span>Time <b id="t">0.0</b>s</span></div><div id="dots" style="justify-content:center"></div><div id="q" style="margin:22px 0" aria-live="polite"></div><div id="a" style="margin:auto"></div></div>
+<script src="kit.js"></script>
 <script>
 var $=function(i){return document.getElementById(i)},K='gig_math',now=new Date(),pad=function(n){return(n<10?'0':'')+n};
 function key(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
@@ -30,7 +31,7 @@ function time(){return((performance.now()-t0)/1000+pen).toFixed(1)}
 function ask(){$('q').textContent=L[i][0];$('a').textContent='';miss=false;L[i][2].forEach(function(o){var b=document.createElement('button');b.textContent=o;b.onclick=function(){pick(b,o)};$('a').append(b)})}
 function pick(b,o){if(b.disabled)return;if(o!==L[i][1]){b.className='no';b.disabled=true;pen+=5;miss=true;return}
 marks.push(!miss);$('dots').children[i].className=miss?'n':'y';if(++i<10)return ask();end()}
-function end(){clearInterval(tick);var s=time(),ok=marks.filter(Boolean).length;
+function end(){clearInterval(tick);var s=time(),ok=marks.filter(Boolean).length;result(ok+' out of 10 in '+s+' seconds');
 if(mode){S.streak=S.day===yest?(S.streak||0)+1:1;S.day=today;S.time=s;S.ok=ok;put();menu(ok+' of 10 right first time in '+s+'s. Streak: '+S.streak+'. Come back tomorrow for 10 new questions.')}
 else{var best=!S.best||+s<+S.best;if(best){S.best=s;put()}menu(ok+' of 10 right first time in '+s+'s.'+(best?' New practice best!':' Practice best: '+S.best+'s.'))}}
 $('daily').onclick=function(){start(true)};$('prac').onclick=function(){start(false)};

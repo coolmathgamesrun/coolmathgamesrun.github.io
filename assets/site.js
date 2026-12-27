@@ -45,4 +45,19 @@ if(at)load().then(function(l){var n=l.filter(function(g){return g[3]&&g[0]!==m[1
 var hd=el('div','main__head new_games'),all=el('a','gbtn glink gall','See all'),c=el('div','catalog related_posts'),g=el('div','catalog__list');hd.append(el('div','heading','New Games'),all);all.href='/new-games/';
 n.forEach(function(x){var d=el('div','game-card'),th=el('div','thumb'),a=el('a'),i=el('img'),nm=el('div','name'),b=el('a','',x[1]);a.href=b.href='/gs/'+x[0]+'.html';i.loading='lazy';i.src=x[2];i.alt=x[1];a.append(i);th.append(a);nm.append(b);d.append(th,nm);g.append(d)});
 c.append(g);at.before(hd,c)})}
+var nav=document.getElementById('top-nav-ul');
+if(nav&&document.querySelector('.header').contains(nav)){var li=el('li','menu-item'),na=el('a'),ni=el('i','icon-top10');ni.style.backgroundImage='url(/assets/crypto-miner.svg)';na.href='/crypto-games/';na.append(ni,el('span','','Crypto Games'));li.append(na);nav.append(li)}
+function day(o){var d=new Date();d.setDate(d.getDate()-(o||0));return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function streak(){var s;try{s=JSON.parse(localStorage.getItem('gig_streak'))}catch(e){}return s&&(s.d===day()||s.d===day(1))?s:{d:'',n:0}}
+function wa(t){return'https://wa.me/?text='+encodeURIComponent(t)}
+if(m){
+var gt=document.querySelector('.game_title'),gh=document.querySelector('.game_title h1'),gp=document.getElementById('js-player-start'),here=location.origin+'/gs/'+m[1]+'.html',win=document.querySelector('.game-offer__window__top'),bt=new URLSearchParams(location.search).get('beat');
+if(gp&&gh&&gt&&win){
+var nmg=gh.textContent.trim(),sb=el('button','gbtn gshare','Share');sb.type='button';sb.addEventListener('click',function(){var t='Play '+nmg+' with me, free in the browser:';if(navigator.share)navigator.share({title:nmg,text:t,url:here}).catch(function(){});else window.open(wa(t+' '+here),'_blank','noopener')});gt.append(sb);
+gp.addEventListener('click',function(){var s=streak();if(s.d!==day())save('gig_streak',{d:day(),n:s.n+1})});
+if(bt&&/^[\w .,:$]{1,50}$/.test(bt)){var bb=el('div','gbeat');bb.append(el('span','','A friend got '+bt+' in '+nmg+'. Can you beat that?'));win.after(bb)}
+var rb=null;window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||e.data.gig!==1||typeof e.data.text!=='string')return;var t=e.data.text.slice(0,50);if(!rb){rb=el('div','gbeat');win.after(rb)}rb.textContent='';
+var u=here+'?beat='+encodeURIComponent(t),l=el('a','gbtn gshare','Challenge on WhatsApp'),cp=el('button','gbtn','Copy link');l.href=wa('I got '+t+' in '+nmg+'. Can you beat me? '+u);l.target='_blank';l.rel='noopener';cp.type='button';cp.addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){cp.textContent='Copied'},function(){})});rb.append(el('span','','You got '+t+'. Challenge a friend to beat it.'),l,cp)})
+}}
+if(location.pathname==='/'&&spot)load().then(function(l){var o=l.filter(function(g){return g[4]});if(!o.length)return;var g=o[Math.floor(Date.now()/864e5)%o.length],s=streak(),w=el('div','midle_block'),c=el('div','catalog home_page gday'),i=el('img'),t=el('div'),a=el('a','gbtn glink','Play now');i.src=g[2];i.alt='';a.href='/gs/'+g[0]+'.html';t.append(el('strong','','Game of the day: '+g[1]),s.n?'You are on a '+s.n+'-day streak.'+(s.d===day()?' Come back tomorrow to keep it going.':' Play any game today to keep it.'):'Play any game each day to build a streak.');c.append(i,t,a);w.append(c);spot.parentNode.insertBefore(w,document.querySelector('.midle_block'))});
 })();
