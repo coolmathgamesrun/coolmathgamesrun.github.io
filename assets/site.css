@@ -150,3 +150,12 @@ ul.list_category:empty{display:none}
 .gday div{flex:1 1 220px;color:var(--dim)}
 .gday strong{display:block;font:400 24px 'Insaniburger',sans-serif;color:var(--coin)}
 @media (max-width:767px){.game_title{flex-wrap:wrap;gap:10px}.game_title .main_game_preview{margin-right:0}.game_title h1{flex:1 0 calc(100% - 80px)}.game_title .gfav,.game_title .gshare{margin:0;flex:1}}
+.about p+p{margin-top:12px}
+.about ul+h2,.about table+h2,.about table+p{margin-top:22px}
+.about ul+p{margin-top:12px}
+.about h3{font-size:17px;font-weight:700;color:#fff;margin:16px 0 4px}
+.about p a,.about li a{color:var(--cyan,#3be8ff);text-decoration:underline}
+.about strong{color:#fff}
+.about table{border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}
+.about th,.about td{text-align:left;padding:8px 22px 8px 0;border-bottom:1px solid var(--line)}
+.about th{color:#fff}
