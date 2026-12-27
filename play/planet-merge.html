@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Planet Merge</title><link rel="stylesheet" href="play.css"><style>body{padding:0}canvas{position:fixed;inset:0;margin:auto;height:100%;max-width:100%;aspect-ratio:5/7;object-fit:contain;touch-action:none}#ui{position:relative;display:flex;flex-direction:column;gap:16px;align-items:center;padding:24px;border-radius:20px;background:rgba(11,16,48,.88)}</style></head><body>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Planet Merge</title><link rel="stylesheet" href="play.css"><style>body{padding:0}canvas{position:fixed;inset:0;margin:auto;height:100%;max-width:100%;aspect-ratio:5/7;object-fit:contain;touch-action:none}#ui{position:relative;display:flex;flex-direction:column;gap:16px;align-items:center;padding:24px;border-radius:20px;background:rgba(11,5,7,.9)}</style></head><body>
 <canvas id="c" width="400" height="560" aria-label="Planet Merge game area"></canvas><div id="ui"><h1>Planet Merge</h1><p id="m">Drop planets into the box. Two of a kind join into a bigger one.</p><button id="go">Start</button></div>
 <script src="kit.js"></script>
 <script>
@@ -17,8 +17,8 @@ over=B.some(function(b){return b.t>1.2&&b.y-R[b.l]<TOP})?over+h:0;if(over>1.6)en
 function end(){on=false;var n=score>best;if(n){best=score;put('gig_planet',best)}$('m').textContent='The box is full. Score '+score+(n?'. New best!':'. Best '+best+'.');$('go').textContent='Play again';$('ui').hidden=false;result(score+' points')}
 function ball(X,Y,l,k){var r=R[l]*(k||1);x.fillStyle=C[l];x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.save();x.clip();x.fillStyle='rgba(0,0,0,.13)';if(l%3===0){x.beginPath();x.arc(X-r*.35,Y-r*.2,r*.24,0,7);x.arc(X+r*.35,Y+r*.35,r*.3,0,7);x.fill()}else{x.fillRect(X-r,Y-r*.4,r*2,r*.25);x.fillRect(X-r,Y+r*.15,r*2,r*.35)}x.fillStyle='rgba(255,255,255,.3)';x.beginPath();x.arc(X-r*.35,Y-r*.45,r*.2,0,7);x.fill();x.restore();
 if(l===5||l===8){x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=r*.1;x.beginPath();x.ellipse(X,Y,r*.96,r*.24,-.3,0,3.14);x.stroke()}}
-function draw(){x.fillStyle='#0f1640';x.fillRect(0,0,400,560);box(x,8,TOP,384,456,14,'#1a2258');x.strokeStyle=over>.3?'#ff4f8b':'#34409a';x.lineWidth=2;x.setLineDash([7,7]);x.beginPath();x.moveTo(12,TOP);x.lineTo(388,TOP);x.stroke();x.setLineDash([]);
-x.fillStyle='#fff';x.font='24px Insaniburger,sans-serif';x.fillText(score,14,32);x.fillStyle='#b4bdec';x.font='15px Gilroy,sans-serif';x.fillText('Next',310,28);ball(368,24,nx,.75);
+function draw(){x.fillStyle='#12060a';x.fillRect(0,0,400,560);box(x,8,TOP,384,456,14,'#1d0a0e');x.strokeStyle=over>.3?'#ff4f8b':'#6e1825';x.lineWidth=2;x.setLineDash([7,7]);x.beginPath();x.moveTo(12,TOP);x.lineTo(388,TOP);x.stroke();x.setLineDash([]);
+x.fillStyle='#fff';x.font='24px Insaniburger,sans-serif';x.fillText(score,14,32);x.fillStyle='#dcc3c7';x.font='15px Gilroy,sans-serif';x.fillText('Next',310,28);ball(368,24,nx,.75);
 B.forEach(function(b){b.p=Math.max(0,(b.p||0)-.08);ball(b.x,b.y,b.l,1+b.p*.14)});
 if(on&&wait<=0){var r=R[cur],X=Math.max(12+r,Math.min(388-r,px));x.strokeStyle='rgba(255,255,255,.15)';x.beginPath();x.moveTo(X,62);x.lineTo(X,546);x.stroke();ball(X,62,cur)}}
 function loop(t){acc+=Math.min(.05,(t-prev)/1000||0);prev=t;while(acc>1/120){acc-=1/120;if(on){wait-=1/120;step(1/120)}}draw();requestAnimationFrame(loop)}

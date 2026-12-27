@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Block Fit</title><link rel="stylesheet" href="play.css"><style>body{padding:0}canvas{position:fixed;inset:0;margin:auto;height:100%;max-width:100%;aspect-ratio:5/7;object-fit:contain;touch-action:none}#ui{position:relative;display:flex;flex-direction:column;gap:16px;align-items:center;padding:24px;border-radius:20px;background:rgba(11,16,48,.88)}</style></head><body>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Block Fit</title><link rel="stylesheet" href="play.css"><style>body{padding:0}canvas{position:fixed;inset:0;margin:auto;height:100%;max-width:100%;aspect-ratio:5/7;object-fit:contain;touch-action:none}#ui{position:relative;display:flex;flex-direction:column;gap:16px;align-items:center;padding:24px;border-radius:20px;background:rgba(11,5,7,.9)}</style></head><body>
 <canvas id="c" width="400" height="560" aria-label="Block Fit game area"></canvas><div id="ui"><h1>Block Fit</h1><p id="m">Drag blocks onto the board. Fill a row or column to clear it.</p><button id="go">Start</button></div>
 <script src="kit.js"></script>
 <script>
@@ -18,8 +18,8 @@ r.forEach(function(y){G[y].fill(0)});k.forEach(function(a){for(var y=0;y<N;y++)G
 var n=r.length+k.length;combo=n?combo+1:0;score+=n*n*10*Math.max(1,combo)}
 function cell(d){return{x:Math.round((d.x-L)/Z),y:Math.round((d.y-TP)/Z)}}
 function pc(p,X,Y,z,a){x.globalAlpha=a;p.s.forEach(function(q){box(x,X+q[0]*z+1.5,Y+q[1]*z+1.5,z-3,z-3,z/6,p.c)});x.globalAlpha=1}
-function draw(){x.fillStyle='#0f1640';x.fillRect(0,0,400,560);x.fillStyle='#fff';x.font='26px Insaniburger,sans-serif';x.fillText(score||0,L,38);x.textAlign='right';x.fillStyle='#b4bdec';x.font='17px Gilroy,sans-serif';x.fillText('Best '+best,384,36);x.textAlign='left';
-for(var y=0;y<N;y++)for(var X=0;X<N;X++)box(x,L+X*Z+1.5,TP+y*Z+1.5,Z-3,Z-3,7,G&&G[y][X]||'#1c2560');
+function draw(){x.fillStyle='#12060a';x.fillRect(0,0,400,560);x.fillStyle='#fff';x.font='26px Insaniburger,sans-serif';x.fillText(score||0,L,38);x.textAlign='right';x.fillStyle='#dcc3c7';x.font='17px Gilroy,sans-serif';x.fillText('Best '+best,384,36);x.textAlign='left';
+for(var y=0;y<N;y++)for(var X=0;X<N;X++)box(x,L+X*Z+1.5,TP+y*Z+1.5,Z-3,Z-3,7,G&&G[y][X]||'#2b1016');
 fx=fx.filter(function(f){x.globalAlpha=f[2];box(x,L+f[0]*Z,TP+f[1]*Z,Z,Z,7,'#fff');x.globalAlpha=1;return(f[2]-=.06)>0});
 if(T)T.forEach(function(p,i){if(p&&!(drag&&drag.i===i))pc(p,16+i*123+(122-p.w*24)/2,434+(120-p.h*24)/2,24,any(p)?1:.35)});
 if(drag){var p=T[drag.i],k=cell(drag);if(fits(p,k.x,k.y))pc(p,L+k.x*Z,TP+k.y*Z,Z,.4);pc(p,drag.x,drag.y,Z,1)}requestAnimationFrame(draw)}

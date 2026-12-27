@@ -1,15 +1,15 @@
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
-body{background:#0b1030;color:#eef1ff;font:17px/1.4 Gilroy,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px;text-align:center;user-select:none;-webkit-user-select:none}
+body{background:#0b0507;color:#eef1ff;font:17px/1.4 Gilroy,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px;text-align:center;user-select:none;-webkit-user-select:none}
 @font-face{font-family:Gilroy;src:url(/wp-content/themes/mortalkombat/fonts/Gilroy/Gilroy-Regular.woff2)}
-@font-face{font-family:Insaniburger;src:url(/wp-content/themes/mortalkombat/fonts/Insanibu.ttf)}
-h1{font:400 34px Insaniburger,sans-serif;color:#ffd23f}
-p{color:#b4bdec;max-width:44ch;overflow-wrap:anywhere}
-button{font:700 18px Gilroy,sans-serif;color:#1b1440;background:#ffd23f;border:0;border-radius:14px;padding:13px 24px;cursor:pointer;box-shadow:0 5px 0 #c98a00}
-button:active{transform:translateY(4px);box-shadow:0 1px 0 #c98a00}
-button.alt{background:#1e2763;color:#fff;box-shadow:0 5px 0 #0a0e2b}
-button:focus-visible{outline:3px solid #3be8ff;outline-offset:3px}
+@font-face{font-family:Insaniburger;src:url(/assets/RussoOne-Regular.ttf)}
+h1{font:400 34px Insaniburger,sans-serif;color:#fff}
+p{color:#dcc3c7;max-width:44ch;overflow-wrap:anywhere}
+button{font:700 18px Gilroy,sans-serif;color:#fff;background:#d90f27;border:0;border-radius:14px;padding:13px 24px;cursor:pointer;box-shadow:0 5px 0 #7d0716}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #7d0716}
+button.alt{background:#2b1016;color:#fff;box-shadow:0 5px 0 #080203}
+button:focus-visible{outline:3px solid #ff8d99;outline-offset:3px}
 .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.bar{display:flex;gap:22px;color:#b4bdec;font-variant-numeric:tabular-nums}
+.bar{display:flex;gap:22px;color:#dcc3c7;font-variant-numeric:tabular-nums}
 .bar b{color:#fff}
 [hidden]{display:none!important}
