@@ -33,13 +33,13 @@ b.addEventListener('click',function(){var f=read(FAV);save(FAV,f.every(not)?[me]
 paint();t.append(b);
 }}
 var spot=document.querySelector('.midle_block');
-if(location.pathname==='/'&&spot){[['Your Saved Games',read(FAV)],['Recently Played',read(KEY)]].forEach(function(r){
-if(!r[1].length)return;
+if(location.pathname==='/'&&spot)load().then(function(l){var ok={};l.forEach(function(g){ok[g[0]]=1});[['Your Saved Games',read(FAV)],['Recently Played',read(KEY)]].forEach(function(r){
+r[1]=r[1].filter(function(g){return ok[g[0]]});if(!r[1].length)return;
 var w=el('div','midle_block'),c=el('div','catalog home_page'),hd=el('div','main__head new_games'),g=el('div','catalog__list');
 hd.append(el('div','heading',r[0]));
 r[1].slice(0,12).forEach(function(x){var d=el('div','game-card'),th=el('div','thumb'),a=el('a'),i=el('img'),n=el('div','name'),a2=el('a','',x[1]);
 a.href=a2.href='/gs/'+x[0]+'.html';i.src=x[2];i.alt=x[1];a.append(i);th.append(a);n.append(a2);d.append(th,n);g.append(d)});
-c.append(hd,g);w.append(c);spot.parentNode.insertBefore(w,spot)})}
+c.append(hd,g);w.append(c);spot.parentNode.insertBefore(w,spot)})});
 if(m){var hs=document.querySelectorAll('.main__head.new_games'),at=hs[hs.length-1];
 if(at)load().then(function(l){var n=l.filter(function(g){return g[3]&&g[0]!==m[1]}).sort(function(){return Math.random()-.5}).slice(0,6);if(!n.length)return;
 var hd=el('div','main__head new_games'),all=el('a','gbtn glink gall','See all'),c=el('div','catalog related_posts'),g=el('div','catalog__list');hd.append(el('div','heading','New Games'),all);all.href='/new-games/';
