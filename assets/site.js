@@ -1,4 +1,13 @@
 (function(){
+/* Copy protection. If the site moves to its own domain, add the new name to HOSTS here and in play/kit.js first. */
+var HOME='https://coolmathgamesrun.github.io',HOSTS=['coolmathgamesrun.github.io','coolmathgamesrun-github-io.translate.goog'];
+if(HOSTS.indexOf(location.hostname)<0){location.replace(HOME+(/^https?:$/.test(location.protocol)?location.pathname:'/'));return}
+if(window.top!==window.self&&!/^https:\/\/([\w-]+\.)*google\.com\//.test(document.referrer)){var same=false;try{same=window.top.location.hostname===location.hostname}catch(e){}
+if(!same){document.body.textContent='';var out=document.createElement('a');out.href=HOME+location.pathname;out.target='_blank';out.rel='noopener';out.textContent='Play this game on coolmathgamesrun.github.io';out.style.cssText='display:block;padding:60px 20px;text-align:center;color:#fff;font-size:22px';document.body.append(out);return}}
+document.addEventListener('contextmenu',function(e){if(!e.target.closest('input,textarea')&&(e.target.closest('img')||!e.target.closest('a')))e.preventDefault()});
+document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG')e.preventDefault()});
+document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&/^[us]$/i.test(e.key))e.preventDefault()});
+document.addEventListener('copy',function(e){if(/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||''))return;var t=String(window.getSelection());if(t.length<60||!e.clipboardData)return;e.clipboardData.setData('text/plain',t+'\n\nSource: '+HOME+location.pathname);e.preventDefault()});
 var KEY='gig_recent',FAV='gig_fav',list=null;
 var GONE=/^(super-mario-bros|pokemon-clicker|minecraft-builder|tetris-99|uno|among-us|hollow-knight|meat-boy|meat-boy-3d|super-meat-boy-2|super-meat-boy-forever|kinitopet|friday-night-funkin-vs-hatsune-miku|geometry-dash|geometry-dash-wave|fruit-ninja|crossy-road|temple-run-2-.*|bitlife|retro-bowl|the-baby-in-yellow-.*|papa-louie-when-pizzas-attack|papa-s-burgeria|papas-pizzeria|papas-taco-mia|a-little-to-the-left-.*)$/;
 function read(k){try{return (JSON.parse(localStorage.getItem(k))||[]).filter(function(g){return !GONE.test(g[0])})}catch(e){return[]}}
@@ -60,4 +69,5 @@ var rb=null;window.addEventListener('message',function(e){if(e.origin!==location
 var u=here+'?beat='+encodeURIComponent(t),l=el('a','gbtn gshare','Challenge on WhatsApp'),cp=el('button','gbtn','Copy link');l.href=wa('I got '+t+' in '+nmg+'. Can you beat me? '+u);l.target='_blank';l.rel='noopener';cp.type='button';cp.addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){cp.textContent='Copied'},function(){})});rb.append(el('span','','You got '+t+'. Challenge a friend to beat it.'),l,cp)})
 }}
 if(location.pathname==='/'&&spot)load().then(function(l){var o=l.filter(function(g){return g[4]});if(!o.length)return;var g=o[Math.floor(Date.now()/864e5)%o.length],s=streak(),w=el('div','midle_block'),c=el('div','catalog home_page gday'),i=el('img'),t=el('div'),a=el('a','gbtn glink','Play now');i.src=g[2];i.alt='';a.href='/gs/'+g[0]+'.html';t.append(el('strong','','Game of the day: '+g[1]),s.n?'You are on a '+s.n+'-day streak.'+(s.d===day()?' Come back tomorrow to keep it going.':' Play any game today to keep it.'):'Play any game each day to build a streak.');c.append(i,t,a);w.append(c);spot.parentNode.insertBefore(w,document.querySelector('.midle_block'))});
+var fm=document.querySelector('.footer .menu');if(fm){var cr=el('p','','\u00a9 '+new Date().getFullYear()+' Github io Games. Our articles and original games may not be copied without permission.');cr.style.cssText='margin:16px 0 0;font-size:14px;color:#cdb9bd';fm.append(cr)}
 })();

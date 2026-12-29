@@ -1,3 +1,6 @@
+/* Copy protection: these games only run on our own site. */
+(function(){var H='coolmathgamesrun.github.io',ok=location.hostname===H;if(ok&&parent!==window){try{ok=parent.location.hostname===H}catch(e){ok=false}}
+if(ok)return;var g=(location.pathname.match(/([\w-]+)\.html$/)||[])[1],u='https://'+H+(g?'/gs/'+g+'.html':'/');document.body.textContent='';var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent='Play this game on '+H;a.style.cssText='display:block;padding:60px 20px;text-align:center;font-size:20px;color:inherit';document.body.append(a);throw new Error('This game only runs on '+H)})();
 var $=function(i){return document.getElementById(i)};
 function get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
