@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://coolmathgamesrun.github.io/sitemap.xml
+Sitemap: https://coolmathgamesrun.github.io/sitemap-games.xml
